@@ -2,10 +2,14 @@
 
 Functions for creating and accessing object-like lists.
 
-**Note:** throughout this LibFile, we refer to things as Objects.
-I *wish* they were real, blessed, official capital-O Objects,
-and they're not. See [this project's HOWTO wiki](https://github.com/jon-gilbert/openscad_objects/wiki/HOWTO)
-for a quick-start, minimum number of steps to get this into your OpenSCAD modules.
+**Note:** that throughout this file and elsewhere within the 507 (a separate project not yet linkable), we loosely refer to things as
+objects. I *wish* they were real, blessed, official capital-O Objects,
+and they're not. See docs/HOWTO.md on a quick-start minimum number of steps to get
+this into your OpenSCAD modules.
+
+Also, throughout the examples here we talk about an "Axle" model. This is described
+also in the HOWTO.md doc. It's loosely based on an actual object class in the 507,
+and used as a simple, contrived example.
 
 To use, add the following lines to the beginning of your file:
 
@@ -14,72 +18,61 @@ To use, add the following lines to the beginning of your file:
 ## File Contents
 
 1. [Section: Object Functions](#section-object-functions)
-    1. [Subsection: Base Object Functions](#subsection-base-object-functions)
-    2. [Subsection: Object Table-of-Contents Functions](#subsection-object-table-of-contents-functions)
-    3. [Subsection: Object Base Accessors](#subsection-object-base-accessors)
-    4. [Subsection: Managing Lists of Objects](#subsection-managing-lists-of-objects)
-    5. [Subsection: Object Attribute Data Types](#subsection-object-attribute-data-types)
+    1. [Subsection: Object Table-of-Contents Functions](#subsection-object-table-of-contents-functions)
+    2. [Subsection: Object Base Accessors](#subsection-object-base-accessors)
+    3. [Subsection: Managing Lists of Objects](#subsection-managing-lists-of-objects)
+    4. [Subsection: Object Attribute Data Types](#subsection-object-attribute-data-types)
     
-    - [`Object()`](#function-object) – Create a generic Object
-    - [`obj_is_obj()`](#function-obj_is_obj) – Test to see if a given value could be an Object
-    - [`obj_is_valid()`](#function-obj_is_valid) – Deeply test an Object to ensure its data types are consistent
-    - [`obj_debug_obj()`](#function-obj_debug_obj) – Given an Object, return a single string that describes the Object
-    - [`obj_build_toc()`](#function-obj_build_toc) – Construct a TOC
-    - [`obj_toc()`](#function-obj_toc) – Get an Object's TOC
-    - [`obj_toc_get_type()`](#function-obj_toc_get_type) – Get an Object's type from its TOC
-    - [`obj_toc_get_attributes()`](#function-obj_toc_get_attributes) – Get the list of attributes
-    - [`obj_toc_get_attr_names()`](#function-obj_toc_get_attr_names) – Get the list of attribute names
-    - [`obj_toc_get_attr_types()`](#function-obj_toc_get_attr_types) – Get the list of attribute types
-    - [`obj_toc_get_attr_defaults()`](#function-obj_toc_get_attr_defaults) – Get the list of attribute default values
-    - [`obj_toc_attr_len()`](#function-obj_toc_attr_len) – Get the number of attributes in an Object
-    - [`obj_toc_get_attr_type_by_name()`](#function-obj_toc_get_attr_type_by_name) – Get a data type for a particular attribute by name
-    - [`obj_toc_get_attr_type_by_id()`](#function-obj_toc_get_attr_type_by_id) – Get a data type for a particular attribute by ID
-    - [`obj_toc_get_attr_default_by_name()`](#function-obj_toc_get_attr_default_by_name) – Get an attribute's default value by name
-    - [`obj_toc_get_attr_default_by_id()`](#function-obj_toc_get_attr_default_by_id) – Get an attribute's default value by ID
-    - [`obj_toc_attr_id_by_name()`](#function-obj_toc_attr_id_by_name) – Translate an attribute's name into an ID
-    - [`obj_toc_attr_name_by_id()`](#function-obj_toc_attr_name_by_id) – Translate an attribute's ID into a name
-    - [`attr_arglist_to_vlist()`](#function-attr_arglist_to_vlist) – Convert a single list of arguments into a vlist
-    - [`attr_type_default_from_string_or_pairs()`](#function-attr_type_default_from_string_or_pairs) – Create an identifying tuple of attribute info
-    - [`obj_get_values()`](#function-obj_get_values) – Get a list of all the values in the Object
-    - [`obj_has_value()`](#function-obj_has_value) – Test to see if an Object has any data in it
-    - [`obj_has()`](#function-obj_has) – Test to see if an Object has a particular attribute
-    - [`obj_accessor()`](#function-obj_accessor) – Generic read/write attribute accessor
-    - [`obj_accessor_get()`](#function-obj_accessor_get) – Generic read-only attribute accessor
-    - [`obj_accessor_set()`](#function-obj_accessor_set) – Generic write-only attribute accessor
-    - [`obj_accessor_unset()`](#function-obj_accessor_unset) – Generic attribute deleter
-    - [`obj_select()`](#function-obj_select) – Select Objects from a list based on their position in that list
-    - [`obj_select_by_attr_defined()`](#function-obj_select_by_attr_defined) – Select Objects from a list if they have a particular attribute defined
-    - [`obj_select_by_attr_value()`](#function-obj_select_by_attr_value) – Select Objects from a list based on the value of a specified attribute
-    - [`obj_sort_by_attribute()`](#function-obj_sort_by_attribute) – Sort a list of Objects based on a specified attribute
-    - [`obj_select_values_from_obj_list()`](#function-obj_select_values_from_obj_list) – Get a list of values for one attribute out of a list of Objects
-    - [`obj_regroup_list_by_attr()`](#function-obj_regroup_list_by_attr) – Group a list of Objects based on a specified attribute
-    - [`obj_select_by_attrs_values()`](#function-obj_select_by_attrs_values) – Select Objects from a list based on one or more sets of attribute-value pairs
-    - [`obj_list_debug_obj()`](#function-obj_list_debug_obj) – Run `obj_debug_obj()` against a list of Objects
-    - [`ATTRIBUTE_DATA_TYPES`](#constant-attribute_data_types) – Known data types
-    - [`obj_type_is_valid()`](#function-obj_type_is_valid) – Test to see if a given data type is valid
-    - [`obj_type_check_value()`](#function-obj_type_check_value) – Test if a specified attribute matches its data type
+    - [`Object()`](#function-object)
+    - [`obj_is_obj()`](#function-obj_is_obj)
+    - [`obj_is_valid()`](#function-obj_is_valid)
+    - [`obj_debug_obj()`](#function-obj_debug_obj)
+    - [`obj_build_toc()`](#function-obj_build_toc)
+    - [`obj_toc()`](#function-obj_toc)
+    - [`obj_toc_get_type()`](#function-obj_toc_get_type)
+    - [`obj_toc_get_attributes()`](#function-obj_toc_get_attributes)
+    - [`obj_toc_get_attr_names()`](#function-obj_toc_get_attr_names)
+    - [`obj_toc_get_attr_types()`](#function-obj_toc_get_attr_types)
+    - [`obj_toc_get_attr_defaults()`](#function-obj_toc_get_attr_defaults)
+    - [`obj_toc_attr_len()`](#function-obj_toc_attr_len)
+    - [`obj_toc_get_attr_type_by_name()`](#function-obj_toc_get_attr_type_by_name)
+    - [`obj_toc_get_attr_type_by_id()`](#function-obj_toc_get_attr_type_by_id)
+    - [`obj_toc_get_attr_default_by_name()`](#function-obj_toc_get_attr_default_by_name)
+    - [`obj_toc_get_attr_default_by_id()`](#function-obj_toc_get_attr_default_by_id)
+    - [`obj_toc_attr_id_by_name()`](#function-obj_toc_attr_id_by_name)
+    - [`obj_toc_attr_name_by_id()`](#function-obj_toc_attr_name_by_id)
+    - [`attr_arglist_to_vlist()`](#function-attr_arglist_to_vlist)
+    - [`attr_type_default_from_string_or_pairs()`](#function-attr_type_default_from_string_or_pairs)
+    - [`obj_get_values()`](#function-obj_get_values)
+    - [`obj_has_value()`](#function-obj_has_value)
+    - [`obj_has()`](#function-obj_has)
+    - [`obj_accessor()`](#function-obj_accessor)
+    - [`obj_accessor_get()`](#function-obj_accessor_get)
+    - [`obj_accessor_set()`](#function-obj_accessor_set)
+    - [`obj_accessor_unset()`](#function-obj_accessor_unset)
+    - [`obj_select()`](#function-obj_select)
+    - [`obj_select_by_attr_defined()`](#function-obj_select_by_attr_defined)
+    - [`obj_select_by_attr_value()`](#function-obj_select_by_attr_value)
+    - [`obj_sort_by_attribute()`](#function-obj_sort_by_attribute)
+    - [`obj_select_values_from_obj_list()`](#function-obj_select_values_from_obj_list)
+    - [`obj_regroup_list_by_attr()`](#function-obj_regroup_list_by_attr)
+    - [`obj_select_by_attrs_values()`](#function-obj_select_by_attrs_values)
+    - [`obj_list_debug_obj()`](#function-obj_list_debug_obj)
+    - [`ATTRIBUTE_DATA_TYPES`](#constant-attribute_data_types)
+    - [`obj_type_is_valid()`](#function-obj_type_is_valid)
+    - [`obj_type_check_value()`](#function-obj_type_check_value)
 
 2. [Section: Support Functions](#section-support-functions)
-    - [`_defined()`](#function-_defined) – Good all-purpose "is this variable defined?" function
-    - [`_first()`](#function-_first) – Return the first "defined" value in a list
-    - [`_defined_len()`](#function-_defined_len) – Return the number of defined elements in a list
+    - [`_defined()`](#function-_defined)
+    - [`_first()`](#function-_first)
+    - [`_defined_len()`](#function-_defined_len)
 
 
 ## Section: Object Functions
 
-
-
-## Subsection: Base Object Functions
-
-These functions assist the creating and usage of object-like lists: "Objects".
-
-Objects have two basic parts: a list of attributes, their types, and default
-values; and, a list attributes with their set values. The functions in this
-section address the overall Object's creation and validity.
+These functions assist the creating and usage of Object-like lists ("Objects").
 
 ### Function: Object()
-
-**Synopsis:** Create a generic Object
 
 **Usage:** 
 
@@ -157,8 +150,6 @@ new values provided in `vlist` will take precedence.
 
 ### Function: obj\_is\_obj()
 
-**Synopsis:** Test to see if a given value could be an Object
-
 **Description:** 
 
 Given a thing, returns true if that thing can be considered an Object, of any type.
@@ -182,8 +173,6 @@ It is not an error to test for an object and have it return `false`.
 
 ### Function: obj\_is\_valid()
 
-**Synopsis:** Deeply test an Object to ensure its data types are consistent
-
 **Description:** 
 
 Given an object, returns `true` if the object is "valid", and `false` otherwise. "Valid" in this
@@ -202,8 +191,6 @@ It is not an error to test for an object and have it return `false`.
 ---
 
 ### Function: obj\_debug\_obj()
-
-**Synopsis:** Given an Object, return a single string that describes the Object
 
 **Usage:** 
 
@@ -248,39 +235,11 @@ to the caller to do this.
 ## Subsection: Object Table-of-Contents Functions
 
 These are functions specific to interacting with an Object's Table-of-Contents (TOC).
+In general these aren't really functions you'd need in your day-to-day model. In particular,
+functions without given examples probably should be shied away from.
 
-The TOC is a list of attributes that belong to the object, the attribute's data types,
-and their default values. The TOC is the first element in the Object;
-and, it must be the same length as the Object. The attributes listed in the
-TOC must be ordered the same as the attribute values in the Object.
-
-For example, if you had an Axle Object with two attributes ("length" and "diameter"),
-the TOC would have three elements within it: the Object type, and a default value and
-data type for both of the attributes.
-```openscad
-object = [
-   // this first element is the TOC:
-   [
-      ["Axle"],
-      ["length", "i", 10],
-      ["diameter", "i", 10]
-      ],
-   // this is the value of the 'length' attribute:
-   undef,
-   // this is the value of the 'diameter' attribute:
-   undef
-   ];
-```
-There are two attributes listed in the above example TOC, and there are two
-attribute values in the Object. In this above example, the attributes are currently
-unset, but they'll always be present.
-
-In general the functions in this section aren't really functions you'd need in your
-day-to-day modeling.
 
 ### Function: obj\_build\_toc()
-
-**Synopsis:** Construct a TOC
 
 **Description:** 
 
@@ -299,8 +258,6 @@ construct a table-of-contents (TOC) and return it.
 
 ### Function: obj\_toc()
 
-**Synopsis:** Get an Object's TOC
-
 **Usage:** 
 
 - toc = obj_toc(obj);
@@ -318,8 +275,6 @@ Given an object, return that object's TOC.
 ---
 
 ### Function: obj\_toc\_get\_type()
-
-**Synopsis:** Get an Object's type from its TOC
 
 **Usage:** 
 
@@ -347,8 +302,6 @@ Given an object, return its "type" from its TOC. If there is no TOC, an error is
 ---
 
 ### Function: obj\_toc\_get\_attributes()
-
-**Synopsis:** Get the list of attributes
 
 **Usage:** 
 
@@ -381,8 +334,6 @@ of a literal "TOC", and an attribute type of `o`; should look like `["_toc_", "o
 
 ### Function: obj\_toc\_get\_attr\_names()
 
-**Synopsis:** Get the list of attribute names
-
 **Usage:** 
 
 - obj_toc_get_attr_names(obj);
@@ -413,8 +364,6 @@ Given an object, return its list of attribute names.
 ---
 
 ### Function: obj\_toc\_get\_attr\_types()
-
-**Synopsis:** Get the list of attribute types
 
 **Usage:** 
 
@@ -448,8 +397,6 @@ returned in the same order and index as their corresponding attributes.
 
 ### Function: obj\_toc\_get\_attr\_defaults()
 
-**Synopsis:** Get the list of attribute default values
-
 **Usage:** 
 
 - obj_toc_get_attr_defaults(obj);
@@ -482,8 +429,6 @@ returned in the same order and index as their corresponding attribute names.
 
 ### Function: obj\_toc\_attr\_len()
 
-**Synopsis:** Get the number of attributes in an Object
-
 **Usage:** 
 
 - length = obj_toc_attr_len(obj);
@@ -505,8 +450,6 @@ Given an object, return the number of attributes defined for that object.
 ---
 
 ### Function: obj\_toc\_get\_attr\_type\_by\_name()
-
-**Synopsis:** Get a data type for a particular attribute by name
 
 **Usage:** 
 
@@ -538,8 +481,6 @@ Valid data types are listed in `ATTRIBUTE_DATA_TYPES`.
 
 ### Function: obj\_toc\_get\_attr\_type\_by\_id()
 
-**Synopsis:** Get a data type for a particular attribute by ID
-
 **Usage:** 
 
 - type = obj_toc_get_attr_type_by_id(obj, id);
@@ -569,8 +510,6 @@ Valid data types are listed in `ATTRIBUTE_DATA_TYPES`.
 ---
 
 ### Function: obj\_toc\_get\_attr\_default\_by\_name()
-
-**Synopsis:** Get an attribute's default value by name
 
 **Usage:** 
 
@@ -605,8 +544,6 @@ expected for that attribute.
 
 ### Function: obj\_toc\_get\_attr\_default\_by\_id()
 
-**Synopsis:** Get an attribute's default value by ID
-
 **Usage:** 
 
 - default_value = obj_toc_get_attr_default_by_id(obj, id);
@@ -639,8 +576,6 @@ expected for that attribute.
 ---
 
 ### Function: obj\_toc\_attr\_id\_by\_name()
-
-**Synopsis:** Translate an attribute's name into an ID
 
 **Usage:** 
 
@@ -680,8 +615,6 @@ Functionally the opposite of `obj_toc_attr_id_by_name()`.
 
 ### Function: obj\_toc\_attr\_name\_by\_id()
 
-**Synopsis:** Translate an attribute's ID into a name
-
 **Usage:** 
 
 - obj_toc_attr_name_by_id(object, id);
@@ -720,8 +653,6 @@ Functionally the opposite of `obj_toc_attr_id_by_name()`.
 
 ### Function: attr\_arglist\_to\_vlist()
 
-**Synopsis:** Convert a single list of arguments into a vlist
-
 **Usage:** 
 
 - vlist = attr_arglist_to_vlist(flattened_arglist);
@@ -751,8 +682,6 @@ attr_arglist_to_vlist() will return a vlist suitable for a new object.
 
 ### Function: attr\_type\_default\_from\_string\_or\_pairs()
 
-**Synopsis:** Create an identifying tuple of attribute info
-
 **Description:** 
 
 Given either a list-pair of `[attribute, type, default]`, or a string of `attribute=type=default`,
@@ -780,8 +709,6 @@ however they must be defined as a list-pair and not as a string.
 ---
 
 ### Function: obj\_get\_values()
-
-**Synopsis:** Get a list of all the values in the Object
 
 **Usage:** 
 
@@ -816,8 +743,6 @@ value defaults or type checking is done on the values before they're returned.
 ---
 
 ### Function: obj\_has\_value()
-
-**Synopsis:** Test to see if an Object has any data in it
 
 **Usage:** 
 
@@ -859,8 +784,6 @@ won't use those accessors here, and unset attribute values will be considered un
 ---
 
 ### Function: obj\_has()
-
-**Synopsis:** Test to see if an Object has a particular attribute
 
 **Usage:** 
 
@@ -909,39 +832,7 @@ functions would be more analagous to `obj_has()`.
 
 ## Subsection: Object Base Accessors
 
-These are the Object attribute accessors; functions that "get" and "set" the
-attribute values in the Object.
-
-"Getting" an attribute's value from Object is pretty easy: take the attribute
-name, look it up in the TOC to get its index, and use that index to get the
-entry from the Object. If there's no value within the Object and a
-default is available, return that instead. Works pretty much like every
-other OO model out there, easy-peasy.
-```openscad
-   axle = Object("Axle", [["diameter", "i"], ["length", "i"]],
-                         [["diameter", 10],  ["length", undef]]);
-   echo( obj_accessor_get(axle, "diameter") );
-   // ECHO: 10
-```
-
-"Setting" an attribute's value is a little more interesting, because OpenSCAD
-doesn't let you change a variable after it's been declared: in other languages,
-the data for a class or object is mutatable and liable to change, but in
-OpenSCAD you can't do that. So: instead of returning the new value, or
-a "you changed this value" success flag, setting an attribute's value returns
-_an entirely new Object_. The new Object has the newly-set attribute value,
-and the original Object is unmodified.
-```openscad
-   axle = Object("Axle", [["diameter", "i"], ["length", "i"]],
-                         [["diameter", 10],  ["length", undef]]);
-   echo( obj_accessor_get(axle, "length") );
-   // ECHO: undef
-   axle2 = obj_accessor_set(axle, "length", nv=30);
-   echo( obj_accessor_get(axle2, "length") );
-   // ECHO: 30
-```
-
-There's one mutatable accessor, `obj_accessor()`, that
+The attribute accessors. There's one mutatable accessor, `obj_accessor()`, that
 can both `get` and `set` values by attribute name. There are also
 two get- and set-specific accessors: `obj_accessor_get()` returns attributes in a
 read-only manner; and, `obj_accessor_set()` returns a modifed object list after
@@ -949,8 +840,6 @@ setting the attribute to a new value. And, there is `obj_accessor_unset()`, to
 set a named attribute explicitly to `undef` (essentially, a delete).
 
 ### Function: obj\_accessor()
-
-**Synopsis:** Generic read/write attribute accessor
 
 **Usage:** 
 
@@ -990,13 +879,13 @@ for the object, `undef` will be returned.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `default`            | If provided, and if there is no existing value for `name` in the object `obj`, returns the value of `default` instead.
-`nv`                 | If provided, `obj_accessor()` will update the value of the `name` attribute and return a new Object list. *The existing Object list is unmodified.*
+`nv`                 | If provided, `accessor()` will update the value of the `name` attribute and return a new Object list. *The existing Object list is unmodified.*
 `_consider_toc_default_values` | If enabled, TOC-stored defaults will be returned according to the mechanics above. If disabled with `false`, the TOC default for a given attribute will not be considered as a viable return value. Default: `true`
 
 
 It's not an error to provide both `default` and `nv` in the same request, but doing so will yield a warning
 nonetheless. If they're both present, `obj_accessor()` will act on the new value in `nv` and return a new object
-list, and will neither evaluate nor set the value from `default`.
+list, and not evaluate or set the value from `default`.
 
 It's not an error to provide a `nv` argument that is `undef`; however, if you're unknowningly passing `undef` with `nv`
 expecting it to clear the attribute in that object, or because you thought it was set to a value, `obj_accessor()`
@@ -1011,7 +900,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 **Example 1:** direct "get" call to `obj_accessor()`:
 
     include <object_common_functions.scad>
-    axle = Axle(["length", 30]);
+    axle = Axle(["length", 30]]);
     length = obj_accessor(axle, "length");
     // length == 30
     diameter = obj_accessor(axle, "diameter", default=10);
@@ -1023,7 +912,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 **Example 2:** direct "set" calls to `obj_accessor()`:
 
     include <object_common_functions.scad>
-    axle = Axle(["length", 30]);
+    axle = Axle([["length", 30]]);
     new_axle = obj_accessor(axle, "length", nv=6);
     // new_axle's `length` value is now 6.
     // axle's `length` value is still 30.
@@ -1035,7 +924,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
     include <object_common_functions.scad>
     axle = Axle([["diameter", 10], ["length", 30]]);
     new_axle = obj_accessor(axle, "length", nv=undef);
-    // new_axle == 6, because obj_accessor() didn't see a value for `nv`, and instead of changing "length", its value was returned
+    // new_axle == 6, because obj_accessor() didn't see a value for nv, and returned the "length" attribute instead.
 
 <br clear="all" /><br/>
 
@@ -1067,11 +956,9 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 
 ### Function: obj\_accessor\_get()
 
-**Synopsis:** Generic read-only attribute accessor
-
 **Usage:** 
 
-- value = obj_accessor_get(obj, name, <default=undef>);
+- obj_accessor_get(obj, name, <default=undef>);
 
 **Description:** 
 
@@ -1112,7 +999,7 @@ that `nv` option won't be evaluated or used.
 
     include <object_common_functions.scad>
     retr = obj_accessor_get(axle, "length", nv=25);
-    // retr == 30 (or, whatever the Axle's `length` previously was; the `nv` option is ignored)
+    // retr == 30 (or, whatever the Axle's `length` previously was)
 
 <br clear="all" /><br/>
 
@@ -1131,20 +1018,19 @@ that `nv` option won't be evaluated or used.
 
 ### Function: obj\_accessor\_set()
 
-**Synopsis:** Generic write-only attribute accessor
-
 **Usage:** 
 
-- new_obj = obj_accessor_set(obj, name, nv);
+- obj_accessor_set(obj, name, nv);
 
 **Description:** 
 
 Basic "set" accessor for Objects. Given an object `obj`, an attribute name `name`, and a new value `nv` for that
-attribute, `obj_accessor_set()` will return a new Object list with the updated value for that attribute.
-**The existing Object list is unmodified,** and a wholly new Object with the new value is returned instead.
+attribute, `obj_accessor_set()` will
+return a new Object list with the updated value for that attribute. **The existing list is unmodified,** and
+a wholly new Object with the new value is returned instead.
 
-It is an error to call `obj_accessor_set()` without a new value (`nv`) passed. If the value of the attribute `name`
-needs to be removed, use `obj_accessor_unset()` instead.
+It is an error to call `obj_accessor_set()` without a new value (`nv`) passed. If the value of `name` needs to be
+removed, use `obj_accessor_unset()` instead.
 
 **Arguments:** 
 
@@ -1194,11 +1080,9 @@ glue easier, but it won't be evaluated or used.
 
 ### Function: obj\_accessor\_unset()
 
-**Synopsis:** Generic attribute deleter
-
 **Usage:** 
 
-- new_obj = obj_accessor_unset(obj, name);
+- obj_accessor_unset(obj, name);
 
 **Description:** 
 
@@ -1232,8 +1116,6 @@ on a subset of Objects based on their attribute values, turn here.
 
 ### Function: obj\_select()
 
-**Synopsis:** Select Objects from a list based on their position in that list
-
 **Usage:** 
 
 - list = obj_select(obj_list, idxs);
@@ -1264,8 +1146,6 @@ length of `obj_list`.
 
 ### Function: obj\_select\_by\_attr\_defined()
 
-**Synopsis:** Select Objects from a list if they have a particular attribute defined
-
 **Usage:** 
 
 - list = obj_select_by_attr_defined(obj_list, attr);
@@ -1291,8 +1171,6 @@ The list of Objects need not be all of the same type.
 
 ### Function: obj\_select\_by\_attr\_value()
 
-**Synopsis:** Select Objects from a list based on the value of a specified attribute
-
 **Usage:** 
 
 - list = obj_select_by_attr_value(obj_list, attr, value);
@@ -1317,8 +1195,6 @@ The Objects in `obj_list` need not be all of the same type.
 
 ### Function: obj\_sort\_by\_attribute()
 
-**Synopsis:** Sort a list of Objects based on a specified attribute
-
 **Usage:** 
 
 - list = obj_sort_by_attribute(obj_list, attr);
@@ -1340,8 +1216,6 @@ Objects listed in `obj_list` need not be all of the same type.
 ---
 
 ### Function: obj\_select\_values\_from\_obj\_list()
-
-**Synopsis:** Get a list of values for one attribute out of a list of Objects
 
 **Usage:** 
 
@@ -1370,8 +1244,6 @@ The Objects in `obj_list` need not be all the same type.
 ---
 
 ### Function: obj\_regroup\_list\_by\_attr()
-
-**Synopsis:** Group a list of Objects based on a specified attribute
 
 **Usage:** 
 
@@ -1405,8 +1277,6 @@ today support selecting Objects on an undefined attribute.
 ---
 
 ### Function: obj\_select\_by\_attrs\_values()
-
-**Synopsis:** Select Objects from a list based on one or more sets of attribute-value pairs
 
 **Usage:** 
 
@@ -1444,8 +1314,6 @@ need to support the `arglist` selectors.
 
 ### Function: obj\_list\_debug\_obj()
 
-**Synopsis:** Run `obj_debug_obj()` against a list of Objects
-
 **Usage:** 
 
 - list = obj_list_debug_obj(obj_list);
@@ -1469,8 +1337,6 @@ Object, and return their output as a list.
 
 ### Constant: ATTRIBUTE\_DATA\_TYPES
 
-**Synopsis:** Known data types
-
 **Description:** 
 
 A list of known attribute data types. "Types" in this context are
@@ -1492,8 +1358,6 @@ Attribute Name | What It Represents
 
 ### Function: obj\_type\_is\_valid()
 
-**Synopsis:** Test to see if a given data type is valid
-
 **Usage:** 
 
 - obj_type_is_valid(type);
@@ -1511,8 +1375,6 @@ Given a type, returns `true` if the type is found within ATTRIBUTE_DATA_TYPES, o
 ---
 
 ### Function: obj\_type\_check\_value()
-
-**Synopsis:** Test if a specified attribute matches its data type
 
 **Usage:** 
 
@@ -1550,8 +1412,6 @@ BOSL2, all from the set of functions that make managing lists in OpenSCAD easier
 
 ### Function: \_defined()
 
-**Synopsis:** Good all-purpose "is this variable defined?" function
-
 **Usage:** 
 
 - _defined(value);
@@ -1588,8 +1448,6 @@ or a list value is something other than `[]` (an empty list).
 
 ### Function: \_first()
 
-**Synopsis:** Return the first "defined" value in a list
-
 **See Also:** [\_defined()](#function-_defined)
 
 **Usage:** 
@@ -1624,8 +1482,6 @@ If there's no suitable element that can be returned, `_first()` returns undef.
 ---
 
 ### Function: \_defined\_len()
-
-**Synopsis:** Return the number of defined elements in a list
 
 **See Also:** [\_defined()](#function-_defined)
 
