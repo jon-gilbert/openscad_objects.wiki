@@ -1,7 +1,7 @@
 # Howto: Minimal Tooling To Add Objects To Your Model
 Here's the simplest set of steps to get your LibFile "object-ified". 
 
-## Subsection: 1. Pick a name
+## 1. Pick a name
 *tl;dr: pick a name. We'll use `Axle`.*
 
 Pick a descriptive name for your object. If you're going to use this object to create lots of axles of varying sizes, 
@@ -16,7 +16,7 @@ are defined they can't really be *re*-defined, so you'll want this name to have 
 
 We'll use the notion of an Axle object throughout the rest of this section for example. 
 
-## Subsection: 2. Define the model attributes
+## 2. Define the model attributes
 *tl;dr:* `Axle_attributes = ["diameter=i", "length=i"];`
 
 Objects are based around the notion of attributes and repeatedly accessing them, and pretty much everything is built 
@@ -49,7 +49,7 @@ Of course once you've defined your attribute listing up near line 3, you can't c
 doesn't permit that), but that's all right - you really wouldn't *want* to change it mid-script, because then objects 
 created later wouldn't have all the attributes built into it. 
 
-## Subsection: 3. Create a constructor
+## 3. Create a constructor
 *tl;dr:* `function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);`
 
 Now we create a constructor: this is just a function that uses arguments passed to it to make a list we can pass around
@@ -134,7 +134,7 @@ If an attribute name is passed that isn't defined in the object, via `Axle_attri
 *"No id match for attribute 'nope' found for Axle. Available attribute names are ["diameter", "length"]"*, which I think 
 we can all agree is a little bit useful, especially when you keep mis-typing the attribute name as "dimeter". 
 
-## Subsection: 4. Create your object accessors
+## 4. Create your object accessors
 *tl;dr:* `function axle_diameter(axle, default, nv) = obj_accessor(axle, "diameter", default, nv);`
 
 This LibFile provides a generic mutating accessor named `obj_accessor()`, which allows you to get and set attribute values 
@@ -166,7 +166,7 @@ with a diameter of `6`, you'd get that `6` when you called `axle_diameter()`.
 *(I lament that objects cannot have the notion of "methods", such that accessors and other functions belong to the object, 
 rather than global namespace functions existing that operate on whatever you give them. Alas.)* 
 
-## Subsection: 5. Using Objects within your OpenSCAD Source: an axle module
+## 5. Using Objects within your OpenSCAD Source: an axle module
 Building on the basic steps above in the "Minimal Tooling" section, let's see how we can get those objects 
 in use. 
 Let's start with a basic axle module:
