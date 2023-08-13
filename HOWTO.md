@@ -43,7 +43,9 @@ Just so long as it isn't mistakable for anything else anywhere else in your proj
 inline to `Object()` and never worry about them again - keep reading to see how.)
 . 
 Define the list somewhere near the top of your .scad file, like so:
-`Axle_attributes = ["diameter=i", "length=i"];`
+```openscad
+Axle_attributes = ["diameter=i", "length=i"];
+```
 
 Of course once you've defined your attribute listing up near line 3, you can't change it down below at line 378 (because OpenSCAD 
 doesn't permit that), but that's all right - you really wouldn't *want* to change it mid-script, because then objects 
@@ -59,27 +61,30 @@ Regardless, you've got to be able to create new instances of your OpenSCAD Axle.
 `object_common_functions.scad` provides an `Object()` function for doing just this. Set it up in 
 your .scad file like this:
 
-`function Axle(vlist, mutate) = Object("Axle", Axle_attributes, vlist, mutate);`
+```openscad
+function Axle(vlist, mutate) = Object("Axle", Axle_attributes, vlist, mutate);
+```
 
 ...or even, if you wanted to not have your attributes list banging about afterwards:
 
-`function Axle(vlist, mutate) = Object("Axle", ["diameter=i", "length=i"], vlist, mutate);`
+```openscad
+function Axle(vlist, mutate) = Object("Axle", ["diameter=i", "length=i"], vlist, mutate);
+```
 
 In this example we'll create a function `Axle()` that'll take two arguments: `vlist` and `mutate`. 
 The name `"Axle"` is the name we picked up in Step 1, and we use it for the name of the constructor 
 function, and as the first argument we pass to `Object()`. `Axle_attributes` is the list of attributes we 
 defined in Step 2. 
 
-**The `vlist` argument** ("variable-list") is a list-of-lists of arguments with the attributes and their known values.
-The `vlist` argument is meant to decouple ordering of arguments, placement of arguments, and required arguments to constructors. 
-These attributes and their values can appear in any order, but they need to be a list of attribute-value pairs, and they can't repeat. 
-They look like: `[[attr1, value1], [attr2, value2], [attrN, valueN]]`. 
-Within `Object()`, the `vlist` list is used to populate the object's values.
-`vlist` is structured as a two-dimensional list of attribute:value pairs both 
-to ease construction of the object, and to make assembling attribute:value pair listings
-straightforward. 
+`vlist`: **The `vlist` argument ("variable-list")** is a list-of-lists of arguments with the attributes and their known values. 
+The `vlist` argument is meant to decouple ordering of arguments, placement of arguments, and required arguments to 
+constructors. These attributes and their values can appear in any order, but they need to be a list of 
+attribute-value pairs, and they can't repeat. They look like: `[[attr1, value1], [attr2, value2], [attrN, valueN]]`. 
+Within `Object()`, the `vlist` list is used to populate the object's values. `vlist` is structured as a 
+two-dimensional list of attribute:value pairs both to ease construction of the object, and to make assembling 
+attribute:value pair listings straightforward. 
 
-(That said, some implementations may find specifying the two-level `vlist` list 
+> (That said, some implementations may find specifying the two-level `vlist` list 
 argument to `Object()` clunky: specifying `[ ["attrname", value], ["attr2", value] ... ]` 
 when none of these are expected to change in a simple .scad seems like overkill *(and, 
 let's be honest: it's a lot of square brackets)*. To make this even easier, `vlist` 
@@ -90,7 +95,7 @@ running single-dimension list of attribute, value pairings, eg:
 adjacent and each specified attribute *must* have a paired value, in addition to the 
 rules already put out for `vlist` above.)
 
-**The `mutate` argument** is expected to be an already-instantiated object, on which to base unspecified attribute values. 
+`mutate`: **The `mutate` argument** is expected to be an already-instantiated object, on which to base unspecified attribute values. 
 To make construction easier when you're dealing with multiple objects that only vary by one or two attributes, 
 you can "mutate" them with the `mutate` argument. Pass an existing object of the same type to the constructor, and 
 define any number of attribute values with `vlist`, and you'll get back a new object using the existing object 
@@ -99,7 +104,9 @@ get back a duplicate object that's identical to the mutated one.
 
 Calling this new `Axle()` function defined above will return a new "axle" object:
 
-`axle = Axle();`
+```openscad
+axle = Axle();
+```
 
 This `axle` list will look a little weird, maybe a little opaque. The first element of this 
 list is something called the *TOC*, for the table of contents. It's got the name of the object type (`"Axle"`) as its 
@@ -107,22 +114,28 @@ first element, followed by the list of attributes provided to `Axle()`, in the o
 After the TOC, the list will have the values for the attributes as provided (or set to `undef` if there was no value) in the 
 same index as the attributes listed in the TOC. An empty Axle object, like the one we just made above, looks like: 
 
-`[["Axle", ["diameter", "i"], ["length", "i"]], undef, undef]`
+```openscad
+[["Axle", ["diameter", "i"], ["length", "i"]], undef, undef]
+```
 
-The zeroth (first) index postition of the object is the TOC; the zeroth index position of the TOC is the object 
+The zeroth (first) index position of the object is the TOC; the zeroth index position of the TOC is the object 
 name (in this case, "Axle"). The `one` index position of the object (the second element, undef) is the value of the `one` 
 index position of the TOC; the `two` index (the third element, also undef) is the value of the `two` index of 
 the TOC, and so on. In the above example, this object is empty: it has no values assigned. 
 When values are provided to the `Axle()` constructor, they're present in the object list, in the same position 
-that cooresponds to the attribute name in the TOC. 
+that corresponds to the attribute name in the TOC. 
 
-`axle = Axle([["diameter", 10], ["length", 5]]);`
+```openscad
+axle = Axle([["diameter", 10], ["length", 5]]);
+```
 
 ... would yield a list called `axle` that looks like:
 
-`[["Axle", ["diameter", "i"], ["length", "i"]], 10, 5]`
+```openscad
+[["Axle", ["diameter", "i"], ["length", "i"]], 10, 5]
+```
 
-The assigment of the object values into the object is done without regard of the order they're provided 
+The assignment of the object values into the object is done without regard of the order they're provided 
 in `vlist`. `Axle([["diameter", 10], ["length", 5]])` will produce a list exactly the same as 
 `Axle([["length", 5], ["diameter", 10]])`. In both of those calls you'll get back a new list that looks 
 like `[["Axle", "diameter", "length"], 10, 5]`, because that's how the attributes were provided to `Object()`. 
@@ -144,18 +157,20 @@ a `diameter` attribute already defined in the `axle` object, you'll get the valu
 that attribute will be set to that of `nv`, and a whole new Axle object will be returned. 
 
 This is great, but a little clunky. First of all, there's very little room for regular, repeatable mutation under 
-certain conditions. Like say for example 
-we want to get the diameter, but if it's not set we want to derive it from the length, like `length * 0.2`. You can't 
-easily do that when calling `obj_accessor()` directly, even when using the `default` option. 
+certain conditions. Like say for example we want to get the diameter, but if it's not set we want to derive it 
+from the length, like `length * 0.2`. You can't easily do that when calling `obj_accessor()` directly, even when 
+using the `default` option. 
 
 Instead, let's make two mutating accessors for the two Axle attributes: `axle_diameter()`, and 
 `axle_length()`. They simplify calling `obj_accessor()` again and again by wrapping the calls with the additional 
 `name` and `attribute_list` arguments already present. For our two attributes, we create the following two accessor 
 functions:
 
-`function axle_length(axle, default, nv) = obj_accessor(axle, "length", default, nv);`
+```openscad
+function axle_length(axle, default, nv) = obj_accessor(axle, "length", default, nv);
 
-`function axle_diameter(axle, default, nv) = obj_accessor(axle, "diameter", default, nv);`
+function axle_diameter(axle, default, nv) = obj_accessor(axle, "diameter", default, nv);
+```
 
 These two functions take in an Axle object as their first argument, a default value as the second, and a new-value 
 argument as the third. We could definitely set a default value for these functions if it made sense to do so: 
@@ -169,9 +184,9 @@ rather than global namespace functions existing that operate on whatever you giv
 ## 5. Using Objects within your OpenSCAD Source: an axle module
 Building on the basic steps above in the "Minimal Tooling" section, let's see how we can get those objects 
 in use. 
-Let's start with a basic axle module:
 
-```
+Let's start with a basic OpenSCAD axle module:
+```openscad
 module axle(d, l) { 
     linear_extrude(l, center=true) circle(d); 
 }
@@ -184,9 +199,9 @@ for the axle's length, uses the `d` to make a circle, then extrudes that circle 
 `axle(5, 10)` creates a cylinder that's 5mm in diameter and 10mm long. That's our "axle". 
 Calling that over and over with different values is all right, though maybe not 
 so much when you're using the notion of an axle in a larger model, or repeatedly creating axles across several models. 
-Take the example above, and let's object-ify this `axle()` module:
 
-```
+Take the example above, and let's object-ify this `axle()` module:
+```openscad
 include <object_common_functions.scad>
 
 Axle_attributes = ["diameter=i", "length=i"];
@@ -204,10 +219,8 @@ axle(axle);
 ```
 
 The module `axle()` now take a single argument - an Axle object - and uses that to extract the `diameter` and `length` 
-attributes when needed. If there's other attributes in an Axle object, `axle()` doesn't care about them. If you extend 
+attributes when needed. If there's other attributes in an Axle object, `axle()` doesn't have to care about them. If you extend 
 the Axle object attribute list later on - say if you have a new module `curved_axle()` that takes a new `arc_degrees` 
 attribute - you don't need to retool the `axle()` module if it doesn't need that attribute. And, once you've defined 
 your `axle` object, you can pass it around to other modules that also need to incorporate this same Axle. 
-
-
 
