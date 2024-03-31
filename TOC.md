@@ -38,6 +38,7 @@ Functions for creating and accessing object-like lists.
     - [`attr_arglist_to_vlist()`](object_common_functions.scad#function-attr_arglist_to_vlist) Func – Convert a single list of arguments into a vlist
     - [`attr_type_default_from_string_or_pairs()`](object_common_functions.scad#function-attr_type_default_from_string_or_pairs) Func – Create an identifying tuple of attribute info
     - [`obj_get_values()`](object_common_functions.scad#function-obj_get_values) Func – Get a list of all the values in the Object
+    - [`obj_get_values_by_attrs()`](object_common_functions.scad#function-obj_get_values_by_attrs) Func – Get a list of values from the Object in arbitrary order
     - [`obj_has_value()`](object_common_functions.scad#function-obj_has_value) Func – Test to see if an Object has any data in it
     - [`obj_has()`](object_common_functions.scad#function-obj_has) Func – Test to see if an Object has a particular attribute
     - [`obj_accessor()`](object_common_functions.scad#function-obj_accessor) Func – Generic read/write attribute accessor

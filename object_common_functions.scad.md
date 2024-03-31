@@ -41,6 +41,7 @@ To use, add the following lines to the beginning of your file:
     - [`attr_arglist_to_vlist()`](#function-attr_arglist_to_vlist) – Convert a single list of arguments into a vlist
     - [`attr_type_default_from_string_or_pairs()`](#function-attr_type_default_from_string_or_pairs) – Create an identifying tuple of attribute info
     - [`obj_get_values()`](#function-obj_get_values) – Get a list of all the values in the Object
+    - [`obj_get_values_by_attrs()`](#function-obj_get_values_by_attrs) – Get a list of values from the Object in arbitrary order
     - [`obj_has_value()`](#function-obj_has_value) – Test to see if an Object has any data in it
     - [`obj_has()`](#function-obj_has) – Test to see if an Object has a particular attribute
     - [`obj_accessor()`](#function-obj_accessor) – Generic read/write attribute accessor
@@ -810,6 +811,88 @@ value defaults or type checking is done on the values before they're returned.
     axle = Axle([["diameter", 5], ["length", 10]]);
     values = obj_get_values(axle);
     // values == [5, 10];
+
+<br clear="all" /><br/>
+
+---
+
+### Function: obj\_get\_values\_by\_attrs()
+
+**Synopsis:** Get a list of values from the Object in arbitrary order
+
+**Usage:** 
+
+- values = obj_get_values_by_attrs(obj, names);
+
+**Description:** 
+
+Given an object `obj` and a list of attribute names `names`, return the values for those
+attributes as a list `values`. Values are returned in the order in which they are
+specified in `names`.
+If the attributes have no value set, and there is a list of optional defaults `defaults`,
+returns the value at the same position as the attribute appears in `names`.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`obj`                | An Object list. No default.
+`names`              | A list of attribute names. No default.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`defaults`           | A list of default values that positionally map to the attributes in `names`. No default.
+
+
+It is not an error to specify an attribute name multiple times. A `defaults` list that
+isn't as long as a `names` list will be padded to be the same length with `undef` elements; however, a
+`defaults` list that is *longer* than a `names` list will have its extraneous elements
+ignored.
+
+There is no type comparison for the `defaults` list given to `obj_get_values_by_attrs()`
+against the attributes in `obj`.
+
+**Example 1:** 
+
+    include <object_common_functions.scad>
+    Axle_attributes = ["diameter=i", "length=i"];
+    function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);
+    axle = Axle([["diameter", 5], ["length", 10]]);
+    values = obj_get_values_by_attrs(axle, ["length", "diameter"]);
+    // values == [10, 5]
+
+<br clear="all" /><br/>
+
+**Example 2:** only one attribute is specified in `names`, and only one value is returned in `values`:
+
+    include <object_common_functions.scad>
+    Axle_attributes = ["diameter=i", "length=i"];
+    function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);
+    axle = Axle([["diameter", 5], ["length", 10]]);
+    values = obj_get_values_by_attrs(axle, ["length"]);
+    // values == [10]
+
+<br clear="all" /><br/>
+
+**Example 3:** with no values set in the object, no value is returned for the attributes:
+
+    include <object_common_functions.scad>
+    Axle_attributes = ["diameter=i=5", "length=i=20"];
+    function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);
+    axle = Axle();
+    values = obj_get_values_by_attrs(axle, ["length", "diameter"]);
+    // values == [undef, undef]
+
+<br clear="all" /><br/>
+
+**Example 4:** with no value set in the object for "length", the value from `defaults` is returned instead:
+
+    include <object_common_functions.scad>
+    Axle_attributes = ["diameter=i=5", "length=i=20"];
+    function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);
+    axle = Axle(["diameter", 3);
+    values = obj_get_values_by_attrs(axle, ["length", "diameter"], defaults=[12, 12]);
+    // values == [12, 3]
 
 <br clear="all" /><br/>
 

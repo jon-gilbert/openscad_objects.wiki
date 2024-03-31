@@ -25,6 +25,7 @@ An index of Functions, Modules, and Constants by name.
 - [`obj_build_toc()`](object_common_functions.scad#function-obj_build_toc) Func – Construct a TOC
 - [`obj_debug_obj()`](object_common_functions.scad#function-obj_debug_obj) Func – Given an Object, return a single string that describes the Object
 - [`obj_get_values()`](object_common_functions.scad#function-obj_get_values) Func – Get a list of all the values in the Object
+- [`obj_get_values_by_attrs()`](object_common_functions.scad#function-obj_get_values_by_attrs) Func – Get a list of values from the Object in arbitrary order
 - [`obj_has()`](object_common_functions.scad#function-obj_has) Func – Test to see if an Object has a particular attribute
 - [`obj_has_value()`](object_common_functions.scad#function-obj_has_value) Func – Test to see if an Object has any data in it
 - [`obj_is_obj()`](object_common_functions.scad#function-obj_is_obj) Func – Test to see if a given value could be an Object
