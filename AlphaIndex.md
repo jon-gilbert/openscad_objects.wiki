@@ -2,7 +2,7 @@
 
 An index of Functions, Modules, and Constants by name.
 
-[0](#0)  [A](#A)  [O](#O)
+[0](#0)  [A](#a)  [O](#o)
 
 ## 0
 
