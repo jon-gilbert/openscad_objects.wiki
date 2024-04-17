@@ -202,7 +202,7 @@ so much when you're using the notion of an axle in a larger model, or repeatedly
 
 Take the example above, and let's object-ify this `axle()` module:
 ```openscad
-include <object_common_functions.scad>
+include <openscad_objects/objects.scad>
 
 Axle_attributes = ["diameter=i", "length=i"];
 function Axle(vlist=[], mutate=[]) = Object("Axle", Axle_attributes, vlist, mutate);
