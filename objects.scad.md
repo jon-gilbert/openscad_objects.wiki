@@ -13,12 +13,7 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Object Functions](#section-object-functions)
-    1. [Subsection: Base Object Functions &amp; Usage](#subsection-base-object-functions--usage)
-    2. [Subsection: Object Accessors](#subsection-object-accessors)
-    3. [Subsection: Managing Lists of Objects](#subsection-managing-lists-of-objects)
-    4. [Subsection: Object Attribute Data Types](#subsection-object-attribute-data-types)
-    
+1. [Section: Base Object Functions &amp; Usage](#section-base-object-functions--usage)
     - [`Object()`](#function-object) – Create a generic Object
     - [`obj_is_obj()`](#function-obj_is_obj) – Test to see if a given value could be an Object
     - [`obj_is_valid()`](#function-obj_is_valid) – Deeply test an Object to ensure its data types are consistent
@@ -29,10 +24,14 @@ To use, add the following lines to the beginning of your file:
     - [`obj_get_values()`](#function-obj_get_values) – Get a list of all the values in the Object
     - [`obj_get_values_by_attrs()`](#function-obj_get_values_by_attrs) – Get a list of values from the Object in arbitrary order
     - [`obj_get_defaults()`](#function-obj_get_defaults) – Get a list of all the attribute defaults in the Object
+
+2. [Section: Object Accessors](#section-object-accessors)
     - [`obj_accessor()`](#function-obj_accessor) – Generic read/write attribute accessor
     - [`obj_accessor_get()`](#function-obj_accessor_get) – Generic read-only attribute accessor
     - [`obj_accessor_set()`](#function-obj_accessor_set) – Generic write-only attribute accessor
     - [`obj_accessor_unset()`](#function-obj_accessor_unset) – Generic attribute deleter
+
+3. [Section: Managing Lists of Objects](#section-managing-lists-of-objects)
     - [`obj_select()`](#function-obj_select) – Select Objects from a list based on their position in that list
     - [`obj_select_by_attr_defined()`](#function-obj_select_by_attr_defined) – Select Objects from a list if they have a particular attribute defined
     - [`obj_select_by_attr_value()`](#function-obj_select_by_attr_value) – Select Objects from a list based on the value of a specified attribute
@@ -41,6 +40,8 @@ To use, add the following lines to the beginning of your file:
     - [`obj_regroup_list_by_attr()`](#function-obj_regroup_list_by_attr) – Group a list of Objects based on a specified attribute
     - [`obj_select_by_attrs_values()`](#function-obj_select_by_attrs_values) – Select Objects from a list based on one or more sets of attribute-value pairs
     - [`obj_list_debug_obj()`](#function-obj_list_debug_obj) – Run `obj_debug_obj()` against a list of Objects
+
+4. [Section: Object Attribute Data Types](#section-object-attribute-data-types)
     - [`ATTRIBUTE_DATA_TYPES`](#constant-attribute_data_types) – Known data types
     - [`obj_data_type_is_valid()`](#function-obj_data_type_is_valid) – Test to see if the attribute of a given Object data type is valid
     - [`data_type_is_valid()`](#function-data_type_is_valid) – Test to see if a given data type is valid
@@ -48,11 +49,7 @@ To use, add the following lines to the beginning of your file:
     - [`test_value_type()`](#function-test_value_type) – Test if a data value matches its data type
 
 
-## Section: Object Functions
-
-
-
-## Subsection: Base Object Functions &amp; Usage
+## Section: Base Object Functions &amp; Usage
 
 These functions assist the creating and usage of object-like lists: "Objects".
 
@@ -615,7 +612,7 @@ stored in the Object. If an attribute has no default set, its position in the
 
 ---
 
-## Subsection: Object Accessors
+## Section: Object Accessors
 
 These are the Object attribute accessors; functions that "get" and "set" the
 attribute values in the Object.
@@ -890,7 +887,7 @@ wholly new Object list with the unset value is returned instead.
 
 ---
 
-## Subsection: Managing Lists of Objects
+## Section: Managing Lists of Objects
 
 These are functions to help manage lists or collections of Objects. In most cases,
 standard list manipulation functions work fine, but when you need to select or act
@@ -1131,7 +1128,7 @@ Object, and return their output as a list.
 
 ---
 
-## Subsection: Object Attribute Data Types
+## Section: Object Attribute Data Types
 
 
 
