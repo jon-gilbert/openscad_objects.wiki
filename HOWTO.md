@@ -58,7 +58,7 @@ Now we create a constructor: this is just a function that uses arguments passed 
 and use elsewhere. For example, in python you'd do something like `MyObj = MyClass()`; in perl, you'd do something 
 like `$obj = new MyClass();`, and other languages vary in terms of complexity and syntax.
 Regardless, you've got to be able to create new instances of your OpenSCAD Axle. 
-`object_common_functions.scad` provides an `Object()` function for doing just this. Set it up in 
+`objects.scad` provides an `Object()` function for doing just this. Set it up in 
 your .scad file like this:
 
 ```openscad
