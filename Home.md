@@ -1,4 +1,5 @@
-# openscad_objects: Object-like handling within OpenSCAD
+# openscad_objects
+Functions for creating and accessing object-like lists in OpenSCAD
 
 This library was made to address a set number of issues within OpenSCAD:
 
@@ -9,18 +10,25 @@ This library was made to address a set number of issues within OpenSCAD:
 5. **providing default values when none are set.** When you've got a wide variety of arguments grouped together for model reuse, you sometimes (often?) get an attribute that changes occasionally, but not always. `openscad_objects` provides a default value facility for attributes within an object, giving you the flexibility when you need it, but reducing repetitive value declaration when you don't. 
 
 ## Howto
-See [HOWTO](HOWTO) for a quick, high-level guide on implementing Objects into your OpenSCAD module
+See [HOWTO](https://github.com/jon-gilbert/openscad_objects/wiki/HOWTO) for a quick, high-level guide on implementing Objects into your OpenSCAD module
 
 ## Reference Documentation
-All of the object functions are documented within [object_common_functions.scad](object_common_functions.scad), with indexing at [AlphaIndex](AlphaIndex) & [TOC](TOC).
+All of the object functions are documented within [objects.scad](https://github.com/jon-gilbert/openscad_objects/wiki/objects.scad), with indexing at [AlphaIndex](https://github.com/jon-gilbert/openscad_objects/wiki/AlphaIndex) & [TOC](https://github.com/jon-gilbert/openscad_objects/wiki/TOC).
 
 ## Caveats
-As limitations are documented, you'll find them under [Caveats & Limitations](Caveats-&-Limitations).
+As limitations are documented, you'll find them under [Caveats & Limitations](https://github.com/jon-gilbert/openscad_objects/wiki/Caveats-&-Limitations).
 
-## Installing
-Until we get packaging up and running here, the simpliest way to install this is to download the most recent zip from Github, and copy the `object_common_functions.scad` file into your OpenSCAD library directory. 
+# Installing
+1. Download the most recent release of `openscad_objects` from https://github.com/jon-gilbert/openscad_objects/releases/latest 
+2. unpack the zipfile or tarball. Inside will be a directory, named `openscad_objects-0.8` (where `0.8` is the version of the release). Extract that folder to your OpenSCAD library directory
+3. Rename that release directory from `openscad_objects-0.8` to just `openscad_objects`
 
-You'll need the most-excellent BOSL2 framework to get this working; see https://github.com/revarbat/BOSL2 for instructions on how to download and incorporate it. 
+## Required Libraries
+You'll need the BOSL2 framework to get this working; see https://github.com/BelfrySCAD/BOSL2/ for instructions on how to download and incorporate it. 
 
-## "I need help!"
+# "I need help!"
 A lot of this project might be generously considered "works for me", and I'm entirely not sure what'll happen when you use it for *you*. That's ok! If something doesn't seem to work right, a GitHub issue is perhaps the best way to let me know. 
+
+# Author & License
+This library is copyright 2022-2024 Jonathan Gilbert <jong@jong.org>, and released for use under the [MIT License](LICENSE.md).
+

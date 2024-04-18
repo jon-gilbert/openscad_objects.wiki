@@ -1,4 +1,4 @@
-# LibFile: object\_common\_functions.scad
+# LibFile: objects.scad
 
 Functions for creating and accessing object-like lists.
 
@@ -9,16 +9,11 @@ for a quick-start, minimum number of steps to get this into your OpenSCAD module
 
 To use, add the following lines to the beginning of your file:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
 
 ## File Contents
 
-1. [Section: Object Functions](#section-object-functions)
-    1. [Subsection: Base Object Functions &amp; Usage](#subsection-base-object-functions--usage)
-    2. [Subsection: Object Accessors](#subsection-object-accessors)
-    3. [Subsection: Managing Lists of Objects](#subsection-managing-lists-of-objects)
-    4. [Subsection: Object Attribute Data Types](#subsection-object-attribute-data-types)
-    
+1. [Section: Base Object Functions &amp; Usage](#section-base-object-functions--usage)
     - [`Object()`](#function-object) – Create a generic Object
     - [`obj_is_obj()`](#function-obj_is_obj) – Test to see if a given value could be an Object
     - [`obj_is_valid()`](#function-obj_is_valid) – Deeply test an Object to ensure its data types are consistent
@@ -29,10 +24,14 @@ To use, add the following lines to the beginning of your file:
     - [`obj_get_values()`](#function-obj_get_values) – Get a list of all the values in the Object
     - [`obj_get_values_by_attrs()`](#function-obj_get_values_by_attrs) – Get a list of values from the Object in arbitrary order
     - [`obj_get_defaults()`](#function-obj_get_defaults) – Get a list of all the attribute defaults in the Object
+
+2. [Section: Object Accessors](#section-object-accessors)
     - [`obj_accessor()`](#function-obj_accessor) – Generic read/write attribute accessor
     - [`obj_accessor_get()`](#function-obj_accessor_get) – Generic read-only attribute accessor
     - [`obj_accessor_set()`](#function-obj_accessor_set) – Generic write-only attribute accessor
     - [`obj_accessor_unset()`](#function-obj_accessor_unset) – Generic attribute deleter
+
+3. [Section: Managing Lists of Objects](#section-managing-lists-of-objects)
     - [`obj_select()`](#function-obj_select) – Select Objects from a list based on their position in that list
     - [`obj_select_by_attr_defined()`](#function-obj_select_by_attr_defined) – Select Objects from a list if they have a particular attribute defined
     - [`obj_select_by_attr_value()`](#function-obj_select_by_attr_value) – Select Objects from a list based on the value of a specified attribute
@@ -41,6 +40,8 @@ To use, add the following lines to the beginning of your file:
     - [`obj_regroup_list_by_attr()`](#function-obj_regroup_list_by_attr) – Group a list of Objects based on a specified attribute
     - [`obj_select_by_attrs_values()`](#function-obj_select_by_attrs_values) – Select Objects from a list based on one or more sets of attribute-value pairs
     - [`obj_list_debug_obj()`](#function-obj_list_debug_obj) – Run `obj_debug_obj()` against a list of Objects
+
+4. [Section: Object Attribute Data Types](#section-object-attribute-data-types)
     - [`ATTRIBUTE_DATA_TYPES`](#constant-attribute_data_types) – Known data types
     - [`obj_data_type_is_valid()`](#function-obj_data_type_is_valid) – Test to see if the attribute of a given Object data type is valid
     - [`data_type_is_valid()`](#function-data_type_is_valid) – Test to see if a given data type is valid
@@ -48,11 +49,7 @@ To use, add the following lines to the beginning of your file:
     - [`test_value_type()`](#function-test_value_type) – Test if a data value matches its data type
 
 
-## Section: Object Functions
-
-
-
-## Subsection: Base Object Functions &amp; Usage
+## Section: Base Object Functions &amp; Usage
 
 These functions assist the creating and usage of object-like lists: "Objects".
 
@@ -147,7 +144,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 1:** empty object creation: this is an empty object that has no values assigned to its attributes:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("Obj", ["attr1=i", "attr2=s", "attr3=b=true"]);
     echo(obj);
     // emits: ECHO: [["Obj", ["attr1", "i", undef], ["attr2", "s", undef], ["attr3", "b", true]], undef, undef, undef]
@@ -156,7 +153,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 2:** same empty object creation, but with the object shown with `obj_debug_obj()`. Note that while `attr3` has a default value set, all of the attributes are still undefined:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("Obj", ["attr1=i", "attr2=s", "attr3=b=true"]);
     echo(obj_debug_obj(obj));
     // emits: ECHO: "0: _toc_: Obj
@@ -168,7 +165,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 3:** pre-populating object attributes at creation. Note the values set for `attr2` and `attr3`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     o = Object("Obj", ["attr1=i", "attr2=s", "attr3=b=true"], [["attr2", "hello"], ["attr3", false]]);
     echo(obj_debug_obj(o));
     // emits: ECHO: "0: _toc_: Obj
@@ -180,7 +177,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 4:** pre-populating just as above, with the same attributes and values, but with a simpler `vlist`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     o = Object("Obj", ["attr1=i", "attr2=s", "attr3=b=true"], ["attr2", "hello", "attr3", false]);
     echo(obj_debug_obj(o));
     // emits: ECHO: "0: _toc_: Obj
@@ -192,7 +189,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 5:** using `mutate` will carry values from a previous Object into a new one, with `vlist` values taking precedence:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     O_attrs = ["attr1=i", "attr2=s", "attr3=b=true"];
     o = Object("Obj", O_attrs, [["attr2", "hello"], ["attr3", false]]);
     echo(obj_debug_obj(o));
@@ -212,7 +209,7 @@ from the `object` list, or modifying them manually into a new list, is not entir
 
 **Example 6:** when using `mutate`, you can specify an empty `attrs` list: the attributes will be carried over from the mutated Object:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     O_attrs = ["attr1=i", "attr2=s", "attr3=b=true"];
     o = Object("Obj", O_attrs, [["attr2", "hello"], ["attr3", false]]);
     echo(obj_debug_obj(o));
@@ -261,7 +258,7 @@ It is not an error to test for an object and have it return `false`.
 
 **Example 1:** a positive test for an Object with `obj_is_obj()`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("Obj", ["attr=i"]);
     echo(obj_is_obj(obj));
     // emits: ECHO: true
@@ -270,7 +267,7 @@ It is not an error to test for an object and have it return `false`.
 
 **Example 2:** a false test for an Object:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     echo(obj_is_obj(1));
     // emits: ECHO: false
 
@@ -335,7 +332,7 @@ to the caller to do this.
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     O_attrs = ["attr1=i", "attr2=s", "attr3=b=true"];
     o = Object("Obj", O_attrs, [["attr2", "hello"], ["attr3", false]]);
     echo(obj_debug_obj(o));
@@ -380,7 +377,7 @@ functions would be more analagous to `obj_has()`.
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i=10", "a2=i", "a3=i=13"], ["a1", 10, "a2", 12, "a3", 23]);
     b = obj_has(obj, "a1");
     // b == true
@@ -389,7 +386,7 @@ functions would be more analagous to `obj_has()`.
 
 **Example 2:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i=10", "a2=i", "a3=i=13"], ["a1", 10, "a2", 12, "a3", 23]);
     b = obj_has(obj, "radius");
     // b == false
@@ -423,7 +420,7 @@ won't use those accessors here, and unset attribute values will be considered un
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i=10", "a2=i", "a3=i=13"], ["a1", 10, "a2", 12, "a3", 23]);
     retr = obj_has_value(obj);
     // retr == `true`
@@ -432,7 +429,7 @@ won't use those accessors here, and unset attribute values will be considered un
 
 **Example 2:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i=10", "a2=i", "a3=i=13"]);
     retr = obj_has_value(obj);
     // retr == `false`
@@ -464,7 +461,7 @@ list `names`. Names are returned in the order in which they are stored in the Ob
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i", "a3=i"], ["a1", 10, "a2", 12, "a3", 23]);
     names = obj_get_names(obj);
     // names == ["a1", "a2", "a3"];
@@ -500,7 +497,7 @@ value defaults or type checking is done on the values before they're returned.
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i", "a3=i"], ["a1", 10, "a2", 12, "a3", 23]);
     values = obj_get_values(obj);
     // values == [10, 12, 23];
@@ -547,7 +544,7 @@ against the attributes in `obj`.
 
 **Example 1:** calling `obj_get_values_by_attrs()`. Note the order of the `names` differs from the Object's order:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["attr1=i", "attr2=i"], ["attr1", 5, "attr2", 10]);
     values = obj_get_values_by_attrs(obj, ["attr2", "attr1"]);
     // values == [10, 5]
@@ -556,7 +553,7 @@ against the attributes in `obj`.
 
 **Example 2:** only one attribute is specified in `names`, and only one value is returned in `values`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["attr1=i", "attr2=i"], ["attr1", 5, "attr2", 10]);
     values = obj_get_values_by_attrs(obj, ["attr2"]);
     // values == [10]
@@ -565,7 +562,7 @@ against the attributes in `obj`.
 
 **Example 3:** with no values set in the object, `undef` is returned for the attributes:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["attr1=i", "attr2=i"]);
     values = obj_get_values_by_attrs(obj, ["attr1", "attr2"]);
     // values == [undef, undef]
@@ -574,7 +571,7 @@ against the attributes in `obj`.
 
 **Example 4:** with no value set in the object for "attr2" and no attribute defaults set in the Object, the value from `defaults` is returned instead:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["attr1=i, "attr2=i"], ["attr1", 3]);
     values = obj_get_values_by_attrs(obj, ["attr1", "attr2"], [4, 4]);
     // values == [3, 4]
@@ -606,7 +603,7 @@ stored in the Object. If an attribute has no default set, its position in the
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i=10", "a2=i", "a3=i=13"], ["a1", 10, "a2", 12, "a3", 23]);
     defaults = obj_get_names(obj);
     // defaults == [10, undef, 13];
@@ -615,7 +612,7 @@ stored in the Object. If an attribute has no default set, its position in the
 
 ---
 
-## Subsection: Object Accessors
+## Section: Object Accessors
 
 These are the Object attribute accessors; functions that "get" and "set" the
 attribute values in the Object.
@@ -721,7 +718,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 
 **Example 1:** direct "get" call to `obj_accessor()`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     a1 = obj_accessor(obj, "a1");
     // a1 == 30
@@ -736,7 +733,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 
 **Example 2:** direct "set" calls to `obj_accessor()`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     obj2 = obj_accessor(obj, "a1", nv=6);
     // obj2 is a new object, of the same type as `obj`; its `a1` value is now 6.
@@ -746,7 +743,7 @@ clear an object's attribute, use `obj_accessor_unset()`. To explicitly set an at
 
 **Example 3:** gotcha when providing `undef` as a new-value:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 10, "a2", 30]);
     obj2 = obj_accessor(obj, "a1", nv=undef);
     // obj2 == 10, because `obj_accessor()` didn't see a value for `nv`: instead of changing `a1`, the value of `a1` was returned.
@@ -795,7 +792,7 @@ that `nv` option won't be evaluated or used.
 
 **Example 1:** direct calls to `obj_accessor_get()`:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     value = obj_accessor_get(obj, "a1");
     // value == 30
@@ -804,7 +801,7 @@ that `nv` option won't be evaluated or used.
 
 **Example 2:** passing `nv` yields no change:
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     value = obj_accessor_get(obj, "a1", nv=25);
     // value == 30  (the `nv` option is ignored)
@@ -846,7 +843,7 @@ glue easier, but it will be neither evaluated nor used.
 
 **Example 1:** direct call to `obj_accessor_set()`
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     new_obj = obj_accessor_set(obj, "a1", nv=20);
     // new_obj's `a1` attribute is now 20
@@ -879,7 +876,7 @@ wholly new Object list with the unset value is returned instead.
 
 **Example 1:** 
 
-    include <object_common_functions.scad>
+    include <openscad_objects/objects.scad>
     obj = Object("ExampleObj", ["a1=i", "a2=i"], ["a1", 30]);
     new_obj = obj_accessor_unset(obj, "a1");
     // new_obj's `a1` attribute is now unset
@@ -890,7 +887,7 @@ wholly new Object list with the unset value is returned instead.
 
 ---
 
-## Subsection: Managing Lists of Objects
+## Section: Managing Lists of Objects
 
 These are functions to help manage lists or collections of Objects. In most cases,
 standard list manipulation functions work fine, but when you need to select or act
@@ -1131,7 +1128,7 @@ Object, and return their output as a list.
 
 ---
 
-## Subsection: Object Attribute Data Types
+## Section: Object Attribute Data Types
 
 
 
