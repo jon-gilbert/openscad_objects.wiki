@@ -1,17 +1,17 @@
 # Side-by-side Example: a bowling ball
 
-Let's build a basic American ten-pin bowling ball module, both with and without `openscad_objects` in play. 
+Produce a parametric OpenSCAD module that creates a bowling ball, both with and without `openscad_objects` in use. 
 
 
 ## Basic Overview
 
-Produce a parametric module (or set of modules) that builds a bowling ball. In this context, we'll ignore the inner and outer cores of the ball (which can be very complex on their own) and focus entirely on its external aspects: a sphere with some holes. We're also going to completely ignore the ball's center of mass, its pin, and whether its core is asymmetrical or not.
+Let's build a basic American ten-pin bowling ball. In this example, we'll ignore the inner and outer cores of the ball (which can be very complex on their own) and focus entirely on its external aspects: a sphere with some holes. We're also going to completely ignore the ball's center of mass, its pin, and whether its core is asymmetrical or not.
 
 Balls can be various sizes, within a range: 8.500 inches (21.59 cm) through 8.595 inches (21.83 cm). There's a maximum circumference defined also, 27 inches (0.69 m), which you wouldn't maybe think is necessary, but it's defined nonetheless[^1].
 
 The holes have specific depths, and diameters, based on the person's grip and finger measurements. The layout depends on how the ball is meant to be held, either a conventional grip or a fingertip grip.[^2] Maybe the ball is meant to have a only two-finger grip, maybe the ball doesn't use any holes at all; all of that is allowed.
 
-That's a moderate amount of variation for a single module.
+That's a moderate amount of variation for a single module: the ball's diameter; the finger measurements; the thumb measurements; two holes or three holes, or no holes.
 
 
 ## Vanilla Ball
